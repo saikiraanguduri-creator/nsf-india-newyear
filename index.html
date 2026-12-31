@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year from NorthSouth Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>#cta{display:none!important}
+:root{--gold:#F8D670;--coral:#F05537;--dg:#113B31}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,'Segoe UI',Arial,sans-serif;background:#0A1512;color:#fff;overflow-x:hidden}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative;background:radial-gradient(ellipse at 50% 72%,#1D5A4A 0,var(--dg) 45%,#0A1512 100%);overflow:hidden}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:50}
+.pre{font-size:clamp(20px,4vw,30px);font-weight:500;margin:0 0 4px;transition:opacity .5s}.pre2{color:var(--gold);margin:0 0 20px;font-size:15px;transition:opacity .5s}
+.box{width:min(300px,70vw);cursor:pointer;margin-top:10px;animation:bob 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transition:opacity 1.2s 1.2s}
+.box svg{width:100%;overflow:visible;display:block}@keyframes bob{50%{transform:translateY(-8px)}}
+#lid{transition:transform .9s cubic-bezier(.2,.9,.3,1.2),opacity .8s .6s;transform-origin:150px 120px}
+.opened .box{animation:none;opacity:0;pointer-events:none}.opened #lid{transform:translate(120px,-140px) rotate(28deg);opacity:0}
+.box.shake{animation:shake .5s}@keyframes shake{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+.tap{margin-top:26px;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.35}}
+.glow{position:absolute;left:50%;top:60%;width:1100px;height:1100px;margin:-550px 0 0 -550px;background:repeating-conic-gradient(rgba(248,214,112,.2) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);opacity:0;transition:opacity 1s;pointer-events:none;animation:spin 40s linear infinite}
+.opened .glow{opacity:1}@keyframes spin{to{transform:rotate(360deg)}}
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;pointer-events:none}
+.opened .msg{pointer-events:auto}
+.lg{width:230px;height:auto;margin:0 0 24px;opacity:0;transform:scale(.6);transition:all .9s .3s cubic-bezier(.2,1,.3,1.3)}.opened .lg{opacity:1;transform:none}
+.kick{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:14px;font-weight:600;margin:0;opacity:0;transform:translateY(16px);transition:all .9s .6s}
+.year{font-size:clamp(84px,20vw,160px);font-weight:700;line-height:1;margin:0 0 10px;background:linear-gradient(#fff,#F8D670);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:scale(.7);transition:all 1s .7s cubic-bezier(.2,1,.3,1.3)}
+.wish{font-size:clamp(16px,3.2vw,22px);color:#E6F0EC;margin:0 0 28px;max-width:520px;opacity:0;transition:opacity .8s 1.2s}
+.thx{min-height:110px;font-size:clamp(20px,4.2vw,30px);font-weight:600;line-height:1.4;max-width:560px}.thx span{display:block;opacity:0;transform:translateY(10px);transition:all .7s}.thx span.on{opacity:1;transform:none}.thx .g{color:var(--gold);font-family:Georgia,serif;font-size:1.15em}
+.opened .kick,.opened .year,.opened .wish{opacity:1;transform:none}
+.cta{margin-top:30px;opacity:0;transition:opacity 1s;display:inline-block;padding:15px 32px;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;border-radius:30px}
+.cta.on{opacity:1}
+.snd{position:fixed;right:14px;top:14px;z-index:60;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:20px;padding:8px 14px;font:600 13px Poppins,sans-serif;cursor:pointer;display:none}
+</style></head><body>
+<canvas id="conf"></canvas><button id="back" onclick="goBack()" style="display:none;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9;background:#F6F3EE;color:#113B31;border:0;border-radius:30px;padding:13px 26px;font:700 15px Poppins,Arial,sans-serif;cursor:pointer">← Back to your email</button><button class="snd" id="snd">🔁 Replay voice</button>
+<div class="stage" id="stage"><div class="glow"></div>
+ <p class="pre" id="pre">A message for you</p><p class="pre2" id="pre2">Tap the box to open it…</p>
+ <div class="box" id="box" role="button" tabindex="0" aria-label="Open the box">
+ <svg viewBox="0 0 300 260"><defs><linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#2C6A58"/><stop offset=".5" stop-color="#347463"/><stop offset="1" stop-color="#285E4E"/></linearGradient></defs>
+ <rect x="52" y="120" width="196" height="130" rx="8" fill="url(#b)"/><rect x="134" y="120" width="32" height="130" fill="#F8D670"/>
+ <g id="lid"><rect x="42" y="84" width="216" height="40" rx="8" fill="#43947E"/><rect x="134" y="84" width="32" height="40" fill="#F8D670"/>
+ <path d="M150 82C160 44 202 36 200 66C198 88 166 88 150 82Z" fill="#F05537"/><path d="M150 82C140 44 98 36 100 66C102 88 134 88 150 82Z" fill="#F05537"/><circle cx="150" cy="80" r="10" fill="#C63E24"/></g></svg></div>
+ <div class="tap" id="tap">Tap to open</div>
+ <div class="msg"><img class="lg" src="logo_white.png" alt="NorthSouth Foundation"><p class="kick">Happy New Year</p><p class="year">2027</p><p class="wish">Wishing you a successful and fulfilling year ahead.</p><div class="thx" id="thx"></div><a class="cta" id="cta" href="https://youtu.be/v7yEVIKSMrY">▶ Watch our story</a></div>
+</div>
+<script>
+var team=location.hash.indexOf('friends')<0;(function(){var a=document.getElementById('cta');if(a)a.href=team?'https://youtu.be/v7yEVIKSMrY':'https://youtu.be/-eSjZZbfhDY'})();
+if(team)document.getElementById('pre').textContent='A message for our family';
+var b=document.getElementById('box'),st=document.getElementById('stage'),done=false,au=null,tm=[];
+function say(h,d){tm.push(setTimeout(function(){var t=document.getElementById('thx');t.innerHTML=h;t.querySelectorAll('span').forEach(function(x,i){setTimeout(function(){x.classList.add('on')},i*700)})},d))}
+function speak(){tm.forEach(clearTimeout);tm=[];document.getElementById('thx').innerHTML='';document.getElementById('snd').style.display='block';
+ try{au=au||new Audio('audio_'+(team?'team':'friends')+'.mp3');au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+ if(team){say('<span>Thank you for being part of</span><span class="g">the NorthSouth story.</span>',4600)}
+ else{say('<span>Donors like you</span><span class="g">helped us get this far.</span><span>Thank you.</span>',4600)}
+ setTimeout(back,10500)}
+function back(){if(window.parent!==window){parent.postMessage('done','*');return}var bb=document.getElementById('back');try{window.close()}catch(e){}setTimeout(function(){if(history.length>1){history.back()}else{bb.style.display='block'}},500)}
+function goBack(){try{window.close()}catch(e){}setTimeout(function(){if(history.length>1)history.back()},150)}
+function open_(){if(done)return;done=true;b.classList.add('shake');setTimeout(function(){st.classList.add('opened');document.getElementById('pre').style.opacity=0;document.getElementById('pre2').style.opacity=0;document.getElementById('tap').style.display='none';burst();speak()},450)}
+b.addEventListener('click',open_);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')open_()});
+document.getElementById('snd').addEventListener('click',speak);
+var cv=document.getElementById('conf'),cx=cv.getContext('2d'),P=[],raf=0;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(){var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.35,C=['#F05537','#F8D670','#fff','#347463','#578478'];
+ for(var i=0;i<220;i++){var a=-Math.PI*(.05+Math.random()*.9),v=6+Math.random()*13;P.push({x:x,y:y,vx:Math.cos(a)*v*.9,vy:Math.sin(a)*v,w:5+Math.random()*6,h:8+Math.random()*8,c:C[i%5],r:Math.random()*6,s:(Math.random()-.5)*.4,l:0})}
+ for(var j=0;j<26;j++){setTimeout(function(){P.push({heart:1,x:innerWidth*(.2+Math.random()*.6),y:innerHeight+10,vx:(Math.random()-.5)*1.2,vy:-(2+Math.random()*2.4),c:Math.random()<.5?'#F05537':'#F8D670',sz:14+Math.random()*16,l:0})},1200+j*220)}
+ if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.y<cv.height+40&&p.l<900&&p.y>-60});
+ P.forEach(function(p){p.l++;if(p.heart){p.x+=p.vx+Math.sin(p.l*.04)*.6;p.y+=p.vy;cx.save();cx.globalAlpha=Math.max(0,1-p.l/260);cx.fillStyle=p.c;cx.translate(p.x,p.y);var s=p.sz/12;cx.scale(s,s);cx.beginPath();cx.moveTo(0,8);cx.bezierCurveTo(-12,-2,-8,-10,0,-4);cx.bezierCurveTo(8,-10,12,-2,0,8);cx.fill();cx.restore();return}
+  p.vy+=.28;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.s;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.l*.12));cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.l/400);cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+ raf=P.length?requestAnimationFrame(loop):0}
+</script></body></html>
